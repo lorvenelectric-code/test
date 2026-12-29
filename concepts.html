@@ -7,9 +7,18 @@
   <meta name="description" content="Familia, Elara, Velox S and Cargo. Lorven electric scooter concepts.">
   <meta name="theme-color" content="#07080a">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/styles.css">
-  <script>document.documentElement.classList.add("js");document.documentElement.classList.add("skip-loader");</script>
+  <link rel="stylesheet" href="css/fonts.css?v=20261230b">
+  <link rel="stylesheet" href="css/styles.css?v=20261230b">
+  <link rel="stylesheet" href="css/motion.css?v=20261230b">
+  <script>
+    (function (d) {
+      d.classList.add("js", "skip-loader");
+      try {
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("mo");
+      } catch (err) {}
+      setTimeout(function () { if (!window.LorvenMotion) d.classList.remove("mo"); }, 4000);
+    })(document.documentElement);
+  </script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
@@ -52,7 +61,7 @@
               <p class="lede">Everyday comfort, for the ride you take most. Room to carry. A steady ride.</p>
             </div>
             <div class="model-visual shot">
-              <img src="assets/concept-familia.jpg" alt="Concept artwork of the Lorven Familia scooter">
+              <img src="assets/cut/familia.webp" alt="Concept artwork of the Lorven Familia scooter">
             </div>
           </article>
           <article class="model reveal" id="elara">
@@ -62,7 +71,7 @@
               <p class="lede">Light, compact, and easy in traffic.</p>
             </div>
             <div class="model-visual shot">
-              <img src="assets/concept-elara.jpg" alt="Concept artwork of the Lorven Elara scooter">
+              <img src="assets/cut/elara.webp" alt="Concept artwork of the Lorven Elara scooter">
             </div>
           </article>
           <article class="model reveal" id="velox">
@@ -72,7 +81,7 @@
               <p class="lede">A sharper line. A lower stance.</p>
             </div>
             <div class="model-visual shot">
-              <img src="assets/concept-velox.jpg" alt="Concept artwork of the Lorven Velox S scooter">
+              <img src="assets/cut/velox.webp" alt="Concept artwork of the Lorven Velox S scooter">
             </div>
           </article>
           <article class="model reveal" id="cargo">
@@ -82,7 +91,7 @@
               <p class="lede">Built to carry, for delivery and fleet.</p>
             </div>
             <div class="model-visual shot">
-              <img src="assets/concept-cargo.jpg" alt="Concept artwork of the Lorven Cargo scooter">
+              <img src="assets/cut/cargo.webp" alt="Concept artwork of the Lorven Cargo scooter">
             </div>
           </article>
         </div>
@@ -110,6 +119,7 @@
       <p class="footer-display" aria-hidden="true">LORVEN</p>
     </div>
   </footer>
-  <script src="js/main.js"></script>
+  <script src="js/motion.js?v=20261230b"></script>
+  <script src="js/main.js?v=20261230b"></script>
 </body>
 </html>

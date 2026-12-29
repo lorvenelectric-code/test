@@ -7,9 +7,18 @@
   <meta name="description" content="Enquire about a Lorven scooter, a showroom, or a district.">
   <meta name="theme-color" content="#07080a">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/styles.css">
-  <script>document.documentElement.classList.add("js");document.documentElement.classList.add("skip-loader");</script>
+  <link rel="stylesheet" href="css/fonts.css?v=20261230b">
+  <link rel="stylesheet" href="css/styles.css?v=20261230b">
+  <link rel="stylesheet" href="css/motion.css?v=20261230b">
+  <script>
+    (function (d) {
+      d.classList.add("js", "skip-loader");
+      try {
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("mo");
+      } catch (err) {}
+      setTimeout(function () { if (!window.LorvenMotion) d.classList.remove("mo"); }, 4000);
+    })(document.documentElement);
+  </script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
@@ -131,6 +140,7 @@
       <p class="footer-display" aria-hidden="true">LORVEN</p>
     </div>
   </footer>
-  <script src="js/main.js"></script>
+  <script src="js/motion.js?v=20261230b"></script>
+  <script src="js/main.js?v=20261230b"></script>
 </body>
 </html>
