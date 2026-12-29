@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LORVEN Electric — Coming soon</title>
+  <meta name="description" content="LORVEN Electric Mobility Private Limited, Hyderabad. Coming soon. The future of EVs.">
+  <meta name="theme-color" content="#07080a">
+  <meta property="og:title" content="LORVEN Electric">
+  <meta property="og:description" content="Coming soon. The future of EVs. Best in service, quality and price.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lorvenelectric.com/">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      if (sessionStorage.getItem("lorven-seen") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("skip-loader");
+      }
+    } catch (err) {}
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <p class="loader-mark">LORVEN</p>
+      <div class="loader-bar"><span></span></div>
+      <p class="loader-sub">Electric Mobility</p>
+    </div>
+  </div>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Lorven home">
+      <img class="logo-lockup" src="assets/logo-lockup.png" alt="Lorven Electric Mobility">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <a href="concepts.html">Models</a>
+      <a href="company.html">Team</a>
+      <a href="partners.html">Partners</a>
+      <a class="nav-cta" href="enquire.html">Enquire</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-arc" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Coming soon · Hyderabad</p>
+          <h1 class="display">The future of EVs.</h1>
+          <p class="lede">Best in service. Best in quality. Best in price.</p>
+          <div class="cta-row">
+            <a class="btn btn-volt" href="#range">See the models</a>
+            <a class="btn btn-ghost" href="enquire.html">Enquire</a>
+          </div>
+        </div>
+        <figure class="hero-product">
+          <img src="assets/concept-familia.jpg" alt="Concept artwork of the Lorven Familia scooter">
+        </figure>
+      </div>
+    </section>
+
+    <ol class="beats" aria-label="Best in service, quality and price">
+      <li style="--i:0"><span>01</span> Service</li>
+      <li style="--i:1"><span>02</span> Quality</li>
+      <li style="--i:2"><span>03</span> Price</li>
+    </ol>
+
+    <section class="section" id="range">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">The range</p>
+            <h2>Four ways to move.</h2>
+          </div>
+          <p class="fine">Concept artwork. Specs follow certification.</p>
+        </div>
+        <div class="stage reveal" id="range-stage">
+          <div class="stage-track" tabindex="0" aria-label="Scooter concepts">
+            <article class="slide" id="panel-familia">
+              <img src="assets/concept-familia.jpg" width="1100" height="618" alt="Concept artwork of the Lorven Familia scooter" decoding="async">
+              <div class="stage-copy">
+                <p class="kicker">Family</p>
+                <h3>Familia</h3>
+                <p>Everyday comfort. Room to carry. A steady ride.</p>
+              </div>
+            </article>
+            <article class="slide" id="panel-elara">
+              <img src="assets/concept-elara.jpg" width="1100" height="618" alt="Concept artwork of the Lorven Elara scooter" decoding="async">
+              <div class="stage-copy">
+                <p class="kicker">City</p>
+                <h3>Elara</h3>
+                <p>Light, compact, and easy in traffic.</p>
+              </div>
+            </article>
+            <article class="slide" id="panel-velox">
+              <img src="assets/concept-velox.jpg" width="1100" height="618" alt="Concept artwork of the Lorven Velox S scooter" decoding="async">
+              <div class="stage-copy">
+                <p class="kicker">Sport</p>
+                <h3>Velox S</h3>
+                <p>A sharper line. A lower stance.</p>
+              </div>
+            </article>
+            <article class="slide" id="panel-cargo">
+              <img src="assets/concept-cargo.jpg" width="1100" height="618" alt="Concept artwork of the Lorven Cargo scooter" decoding="async">
+              <div class="stage-copy">
+                <p class="kicker">Work</p>
+                <h3>Cargo</h3>
+                <p>Built to carry, for delivery and fleet.</p>
+              </div>
+            </article>
+          </div>
+          <div class="stage-tabs" role="tablist" aria-label="Scooter concepts">
+            <button type="button" role="tab" id="tab-familia" aria-controls="panel-familia" aria-selected="true"><b>Familia</b><span>Family</span></button>
+            <button type="button" role="tab" id="tab-elara" aria-controls="panel-elara" aria-selected="false" tabindex="-1"><b>Elara</b><span>City</span></button>
+            <button type="button" role="tab" id="tab-velox" aria-controls="panel-velox" aria-selected="false" tabindex="-1"><b>Velox S</b><span>Sport</span></button>
+            <button type="button" role="tab" id="tab-cargo" aria-controls="panel-cargo" aria-selected="false" tabindex="-1"><b>Cargo</b><span>Work</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-paper">
+      <div class="wrap">
+        <div class="kit-head reveal">
+          <p class="kicker">Delivery</p>
+          <h2>With every scooter.</h2>
+          <p>Intended with delivery. The final checklist follows the vehicle.</p>
+        </div>
+        <ul class="kit reveal">
+          <li style="--i:0">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="8" width="14" height="24" rx="3"/><path d="M24 14h6l2 4v10h-8"/><path d="M14 14h6M14 19h6"/></svg>
+            Charger
+          </li>
+          <li style="--i:1">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 18c0-6 5-10 12-10s12 4 12 10v4H8v-4z"/><path d="M8 22h24v4c0 4-4 8-12 8S8 30 8 26v-4z"/><path d="M16 16h8"/></svg>
+            Helmet
+          </li>
+          <li style="--i:2">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 26l12-12 3 3-12 12H14v-3z"/><path d="M23 11l3 3M10 30h8"/></svg>
+            Tool kit
+          </li>
+          <li style="--i:3">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="12" width="24" height="18" rx="3"/><path d="M20 16v10M15 21h10"/><path d="M16 12V9h8v3"/></svg>
+            First-aid kit
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <article class="panel-card reveal">
+          <p class="kicker">Hyderabad</p>
+          <h2>Finished and checked here.</h2>
+          <p>Assembled and quality-checked in Hyderabad, then sold through dealers and district distributors.</p>
+        </article>
+        <article class="intent reveal">
+          <p class="kicker">Later</p>
+          <h2>Where this can go.</h2>
+          <ol>
+            <li>Charging <span>Intention</span></li>
+            <li>Battery <span>Intention</span></li>
+            <li>Energy storage <span>Intention</span></li>
+          </ol>
+          <p class="fine">Development intentions. Not a claim that each one is running today.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">The team</p>
+            <h2>The people behind Lorven.</h2>
+          </div>
+          <a class="btn btn-ghost" href="company.html">The team</a>
+        </div>
+        <div class="leaders">
+          <article class="leader reveal">
+            <img src="assets/team-vamsi.jpg" alt="Vamsi Ragaava Malikedi">
+            <div>
+              <h3>Vamsi Ragaava Malikedi</h3>
+              <p class="role">MD &amp; CEO</p>
+            </div>
+          </article>
+          <article class="leader reveal">
+            <img src="assets/team-bansilal.jpg" alt="Bansilal Malikedi">
+            <div>
+              <h3>Bansilal Malikedi</h3>
+              <p class="role">Chairman</p>
+              <p>Contested MLA. Telangana State President, Environment Protection Act Committee.</p>
+            </div>
+          </article>
+          <article class="leader reveal">
+            <img src="assets/team-sheereen.jpg" alt="Sheereen Mohammed">
+            <div>
+              <h3>Sheereen Mohammed</h3>
+              <p class="role">ED &amp; CSO</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="net-grid">
+          <a class="net-card gold" href="partners.html#dealer">
+            <div>
+              <p class="kicker">Dealer</p>
+              <h3>A showroom</h3>
+            </div>
+            <p>Sell the range, and look after the riders who buy them.</p>
+          </a>
+          <a class="net-card ink" href="partners.html#distributor">
+            <div>
+              <p class="kicker">Distributor</p>
+              <h3>A district</h3>
+            </div>
+            <p>Carry the range, and support the dealers around you.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html" aria-label="Lorven home">
+            <img class="logo-lockup" src="assets/logo-lockup.png" alt="">
+          </a>
+          <address>LORVEN ELECTRIC MOBILITY PRIVATE LIMITED<br>Hyderabad, Telangana</address>
+        </div>
+        <div>
+          <p class="footer-label">Explore</p>
+          <div class="footer-links">
+            <a href="concepts.html">Models</a>
+            <a href="company.html">Team</a>
+            <a href="partners.html">Partners</a>
+            <a href="enquire.html">Enquire</a>
+          </div>
+        </div>
+      </div>
+      <p class="footer-legal">© 2026 LORVEN ELECTRIC MOBILITY PRIVATE LIMITED. Coming soon. Specs and prices follow certification.</p>
+      <p class="footer-display" aria-hidden="true">LORVEN</p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
