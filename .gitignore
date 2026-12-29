@@ -1,3 +1,6 @@
 .DS_Store
 *.preview.png
 _audit.html
+api/enquiry.config.php
+mail.local.php
+lorven-mail.local.php

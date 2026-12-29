@@ -1,0 +1,9 @@
+<Files "enquiry.config.example.php">
+  Require all denied
+</Files>
+<Files "enquiry.config.php">
+  Require all denied
+</Files>
+<Files "mail.local.php">
+  Require all denied
+</Files>
