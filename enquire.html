@@ -33,7 +33,7 @@
       <div class="wrap">
         <p class="kicker">Enquire</p>
         <h1 class="page-title">Tell us where you are.</h1>
-        <p class="lede">A rider, a showroom, or a district. This preview does not send the form, and it does not take a payment.</p>
+        <p class="lede" id="enquire-lede">A rider, a showroom, or a district. This preview does not send the form, and it does not take a payment.</p>
       </div>
     </header>
     <section class="section">
@@ -79,12 +79,14 @@
               <input type="checkbox" name="ack" required>
               <span>I understand these are concepts, and this form does not take a payment.</span>
             </label>
+            <p class="fine" id="enquire-use">Your details are used only to reply to this enquiry.</p>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
             <button class="btn btn-volt" type="submit">Submit enquiry</button>
           </form>
           <div id="form-success" class="success" tabindex="-1" hidden>
-            <p class="kicker">Preview only</p>
-            <h2>This stayed in the browser.</h2>
-            <p>Nothing was sent. The page is front-end only.</p>
+            <p class="kicker" id="success-kicker">Preview only</p>
+            <h2 id="success-title">This stayed in the browser.</h2>
+            <p id="success-body">Nothing was sent. The page is front-end only.</p>
             <button type="button" class="btn btn-ink" id="form-reset" style="margin-top:16px">Write another</button>
           </div>
         </div>

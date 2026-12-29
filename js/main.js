@@ -238,23 +238,95 @@
         if (option.value === interest) form.elements.interest.value = interest;
       });
     }
+    var pages = /(^|\.)github\.io$/i.test(location.hostname) || location.protocol === "file:";
+    var lede = document.getElementById("enquire-lede");
+    if (!pages && lede) {
+      lede.textContent = "A rider, a showroom, or a district. This form does not take a payment.";
+    }
     var success = document.getElementById("form-success");
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (form.elements.hp_field && form.elements.hp_field.value) {
-        form.hidden = true;
-        if (success) {
-          success.hidden = false;
-          success.focus();
-        }
-        return;
-      }
-      if (!form.reportValidity()) return;
-      form.hidden = true;
+    var error = document.getElementById("form-error");
+    var button = form.querySelector("[type='submit']");
+    var buttonLabel = button ? button.textContent : "Submit enquiry";
+    var sending = false;
+
+    function setSuccess(kicker, title, body) {
+      var kickerEl = document.getElementById("success-kicker");
+      var titleEl = document.getElementById("success-title");
+      var bodyEl = document.getElementById("success-body");
+      if (kickerEl) kickerEl.textContent = kicker;
+      if (titleEl) titleEl.textContent = title;
+      if (bodyEl) bodyEl.textContent = body;
       if (success) {
         success.hidden = false;
         success.focus();
       }
+    }
+    function showPreview() {
+      form.hidden = true;
+      if (error) error.hidden = true;
+      setSuccess("Preview only", "This stayed in the browser.", "Nothing was sent. The page is front-end only.");
+    }
+    function showError(message) {
+      if (!error) return;
+      error.hidden = false;
+      error.textContent = message;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (sending) return;
+      if (form.elements.hp_field && form.elements.hp_field.value) {
+        showPreview();
+        return;
+      }
+      if (!form.reportValidity()) return;
+      if (pages) {
+        showPreview();
+        return;
+      }
+      sending = true;
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Sending…";
+      }
+      if (error) error.hidden = true;
+      var payload = {
+        name: form.elements.name.value,
+        phone: form.elements.phone.value,
+        email: form.elements.email.value,
+        city: form.elements.city.value,
+        interest: form.elements.interest.value,
+        message: form.elements.message.value,
+        ack: form.elements.ack.checked,
+        hp_field: form.elements.hp_field ? form.elements.hp_field.value : ""
+      };
+      fetch("api/enquiry.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        credentials: "same-origin"
+      }).then(function (res) {
+        return res.text().then(function (text) {
+          var data = null;
+          try { data = JSON.parse(text); } catch (err) { data = null; }
+          return { status: res.status, data: data };
+        });
+      }).then(function (result) {
+        if (result.data && result.data.accepted === true) {
+          form.hidden = true;
+          setSuccess("Received", "We have your enquiry.", "It was sent. We will reply to the email you gave.");
+          return;
+        }
+        showError((result.data && result.data.error) || "Nothing was sent. This page cannot deliver mail from here.");
+      }).catch(function () {
+        showError("Nothing was sent. Please try again in a moment.");
+      }).then(function () {
+        sending = false;
+        if (button && !form.hidden) {
+          button.disabled = false;
+          button.textContent = buttonLabel;
+        }
+      });
     });
     var reset = document.getElementById("form-reset");
     if (reset) {
@@ -262,6 +334,11 @@
         form.reset();
         form.hidden = false;
         if (success) success.hidden = true;
+        if (error) error.hidden = true;
+        if (button) {
+          button.disabled = false;
+          button.textContent = buttonLabel;
+        }
         if (form.elements.name) form.elements.name.focus();
       });
     }
