@@ -11,15 +11,19 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorvenelectric.com/">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/fonts.css?v=20261230b">
+  <link rel="stylesheet" href="css/styles.css?v=20261230b">
+  <link rel="stylesheet" href="css/motion.css?v=20261230b">
+  <link rel="preload" as="image" href="assets/cut/familia.webp">
   <script>
-    document.documentElement.classList.add("js");
-    try {
-      if (sessionStorage.getItem("lorven-seen") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("skip-loader");
-      }
-    } catch (err) {}
+    (function (d) {
+      d.classList.add("js");
+      try {
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("mo");
+        else d.classList.add("skip-loader");
+      } catch (err) {}
+      setTimeout(function () { if (!window.LorvenMotion) d.classList.remove("mo"); }, 4000);
+    })(document.documentElement);
   </script>
 </head>
 <body>
@@ -48,6 +52,7 @@
   </header>
   <main id="main">
     <section class="hero">
+      <div class="hero-stage">
       <div class="hero-arc" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -60,8 +65,9 @@
           </div>
         </div>
         <figure class="hero-product">
-          <img src="assets/concept-familia.jpg" alt="Concept artwork of the Lorven Familia scooter">
+          <img src="assets/cut/familia.webp" alt="Concept artwork of the Lorven Familia scooter">
         </figure>
+      </div>
       </div>
     </section>
 
@@ -83,7 +89,7 @@
         <div class="stage reveal" id="range-stage">
           <div class="stage-track" tabindex="0" aria-label="Scooter concepts">
             <article class="slide" id="panel-familia">
-              <img src="assets/concept-familia.jpg" width="1100" height="618" alt="Concept artwork of the Lorven Familia scooter" decoding="async">
+              <img src="assets/cut/familia.webp" width="845" height="629" alt="Concept artwork of the Lorven Familia scooter" decoding="async">
               <div class="stage-copy">
                 <p class="kicker">Family</p>
                 <h3>Familia</h3>
@@ -91,7 +97,7 @@
               </div>
             </article>
             <article class="slide" id="panel-elara">
-              <img src="assets/concept-elara.jpg" width="1100" height="618" alt="Concept artwork of the Lorven Elara scooter" decoding="async">
+              <img src="assets/cut/elara.webp" width="845" height="629" alt="Concept artwork of the Lorven Elara scooter" decoding="async">
               <div class="stage-copy">
                 <p class="kicker">City</p>
                 <h3>Elara</h3>
@@ -99,7 +105,7 @@
               </div>
             </article>
             <article class="slide" id="panel-velox">
-              <img src="assets/concept-velox.jpg" width="1100" height="618" alt="Concept artwork of the Lorven Velox S scooter" decoding="async">
+              <img src="assets/cut/velox.webp" width="845" height="629" alt="Concept artwork of the Lorven Velox S scooter" decoding="async">
               <div class="stage-copy">
                 <p class="kicker">Sport</p>
                 <h3>Velox S</h3>
@@ -107,7 +113,7 @@
               </div>
             </article>
             <article class="slide" id="panel-cargo">
-              <img src="assets/concept-cargo.jpg" width="1100" height="618" alt="Concept artwork of the Lorven Cargo scooter" decoding="async">
+              <img src="assets/cut/cargo.webp" width="845" height="629" alt="Concept artwork of the Lorven Cargo scooter" decoding="async">
               <div class="stage-copy">
                 <p class="kicker">Work</p>
                 <h3>Cargo</h3>
@@ -253,6 +259,7 @@
       <p class="footer-display" aria-hidden="true">LORVEN</p>
     </div>
   </footer>
-  <script src="js/main.js"></script>
+  <script src="js/motion.js?v=20261230b"></script>
+  <script src="js/main.js?v=20261230b"></script>
 </body>
 </html>

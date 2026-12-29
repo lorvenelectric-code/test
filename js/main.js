@@ -430,6 +430,10 @@
     frame();
   }
 
+  // js/motion.js runs first and takes over the reel, reveals and scroll effects.
+  var bold = !!window.LorvenMotion;
+  if (!bold) document.documentElement.classList.remove("mo");
+
   mountScooters();
   setupLoader();
   setupNav();
@@ -437,9 +441,9 @@
   setupGlow();
   setupSheen();
   setupSwitchers();
-  setupReel();
+  if (!bold) setupReel();
   setupSpy();
-  setupReveal();
+  if (!bold) setupReveal();
   setupForm();
-  setupMotion();
+  if (!bold) setupMotion();
 })();
