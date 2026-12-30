@@ -627,7 +627,7 @@
       var a = e.target.closest ? e.target.closest("a[href]") : null;
       if (!a || a.target || a.hasAttribute("download") || a.origin !== location.origin) return;
       if (a.pathname === location.pathname && (a.hash || a.search === location.search)) return;
-      if (!/(\.html|\/)$/.test(a.pathname)) return;
+      if (!/(\.html|\/|\/(concepts|company|partners|enquire))$/.test(a.pathname)) return;
       e.preventDefault();
       wipe.className = "wipe wipe-out";
       try { sessionStorage.setItem("lorven-wipe", "1"); } catch (err) {}

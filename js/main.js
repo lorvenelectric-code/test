@@ -430,6 +430,18 @@
     frame();
   }
 
+  function setupWhatsApp() {
+    var wa = document.querySelector("[data-wa-scroll]");
+    if (!wa) return;
+    function sync() {
+      var threshold = Math.min(window.innerHeight * 0.65, 480);
+      wa.classList.toggle("is-visible", window.scrollY > threshold);
+    }
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync, { passive: true });
+    sync();
+  }
+
   // js/motion.js runs first and takes over the reel, reveals and scroll effects.
   var bold = !!window.LorvenMotion;
   if (!bold) document.documentElement.classList.remove("mo");
@@ -446,4 +458,5 @@
   if (!bold) setupReveal();
   setupForm();
   if (!bold) setupMotion();
+  setupWhatsApp();
 })();
