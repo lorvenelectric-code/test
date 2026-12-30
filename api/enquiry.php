@@ -83,19 +83,28 @@ function load_config(): ?array
     $home = (string) (getenv('HOME') ?: '');
     if ($home !== '') {
         $candidates[] = $home . '/.config/lorven-mail/mail.local.php';
+        $candidates[] = $home . '/lorven-mail.local.php';
     }
+    // Parent of public_html, then the account home (Hostinger's
+    // domains/<domain>/public_html layout sits one level deeper).
     $candidates[] = dirname(__DIR__, 2) . '/lorven-mail.local.php';
+    $candidates[] = dirname(__DIR__, 3) . '/lorven-mail.local.php';
 
+    $fallback = null;
     foreach ($candidates as $file) {
         if (!is_file($file) || !is_readable($file)) {
             continue;
         }
         $loaded = include $file;
-        if (is_array($loaded)) {
+        if (!is_array($loaded)) {
+            continue;
+        }
+        if (config_ready($loaded)) {
             return $loaded;
         }
+        $fallback ??= $loaded;
     }
-    return null;
+    return $fallback;
 }
 
 function config_ready(array $config): bool
